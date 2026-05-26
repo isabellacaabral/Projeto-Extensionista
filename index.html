@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Diagnóstico Socioambiental do Balneário de Shangri-lá, Pontal do Paraná — projeto extensionista sobre resíduos sólidos, saneamento e degradação costeira.">
+<meta name="author" content="Isabella Victória Martins Cabral">
+<title>Quando o paraíso pede socorro · Diagnóstico Socioambiental de Shangri-lá</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --marinho:#0a1a2e;
+    --marinho-claro:#142a47;
+    --areia:#e8dcc4;
+    --areia-clara:#f0e6d2;
+    --off-white:#f7f3ec;
+    --texto:#1a1a1a;
+    --texto-secundario:#4a4a4a;
+    --linha:#c9bfa7;
+    --alerta:#a23b2b;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',sans-serif;
+    font-size:17px;
+    line-height:1.7;
+    color:var(--texto);
+    background:var(--off-white);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    height:100vh;
+    min-height:600px;
+    background:#000;
+    overflow:hidden;
+    color:var(--off-white);
+  }
+  .hero img{
+    width:100%;height:100%;
+    object-fit:cover;
+    opacity:0.55;
+    filter:contrast(1.05) saturate(0.85);
+  }
+  .hero-content{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:2rem;
+    background:linear-gradient(180deg, rgba(10,26,46,0.35) 0%, rgba(10,26,46,0.75) 100%);
+  }
+  .hero-kicker{
+    font-family:'Inter',sans-serif;
+    font-weight:500;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    font-size:0.75rem;
+    color:var(--areia);
+    margin-bottom:1.5rem;
+    opacity:0.9;
+  }
+  .hero h1{
+    font-family:'Playfair Display',serif;
+    font-weight:900;
+    font-size:clamp(2.5rem, 7vw, 5.5rem);
+    line-height:1.05;
+    margin-bottom:1.5rem;
+    max-width:14ch;
+    letter-spacing:-0.01em;
+  }
+  .hero-subtitle{
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(1.1rem, 2vw, 1.5rem);
+    max-width:50ch;
+    color:var(--areia-clara);
+    margin-bottom:2.5rem;
+  }
+  .hero-meta{
+    font-size:0.8rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--areia);
+    border-top:1px solid rgba(232,220,196,0.4);
+    border-bottom:1px solid rgba(232,220,196,0.4);
+    padding:0.75rem 1.5rem;
+  }
+  .hero-scroll{
+    position:absolute;
+    bottom:2rem;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:0.7rem;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--areia);
+    opacity:0.7;
+    animation:fade 2.5s ease-in-out infinite;
+  }
+  @keyframes fade{0%,100%{opacity:0.4}50%{opacity:0.9}}
+
+  /* ---------- ESTRUTURA EDITORIAL ---------- */
+  main{display:block}
+  .secao{padding:6rem 1.5rem;position:relative}
+  .container{max-width:780px;margin:0 auto}
+  .container-wide{max-width:1100px;margin:0 auto}
+
+  .capitulo-label{
+    font-family:'Inter',sans-serif;
+    font-size:0.75rem;
+    font-weight:600;
+    letter-spacing:0.4em;
+    text-transform:uppercase;
+    color:var(--marinho);
+    opacity:0.7;
+    text-align:center;
+    margin-bottom:1rem;
+  }
+  .capitulo-label::before,.capitulo-label::after{
+    content:"";
+    display:inline-block;
+    width:30px;
+    height:1px;
+    background:var(--marinho);
+    vertical-align:middle;
+    margin:0 1rem;
+    opacity:0.4;
+  }
+  .capitulo h2{
+    font-family:'Playfair Display',serif;
+    font-weight:700;
+    font-size:clamp(2rem, 4.5vw, 3.2rem);
+    line-height:1.15;
+    text-align:center;
+    color:var(--marinho);
+    margin-bottom:3rem;
+    letter-spacing:-0.01em;
+  }
+  .capitulo p{
+    font-size:1.0625rem;
+    margin-bottom:1.4rem;
+    color:var(--texto);
+  }
+  .capitulo p.lead{
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:1.4rem;
+    line-height:1.5;
+    color:var(--marinho);
+    text-align:center;
+    margin:0 auto 3rem;
+    max-width:30ch;
+  }
+  .capitulo p:first-of-type::first-letter{
+    font-family:'Playfair Display',serif;
+    font-weight:700;
+    font-size:4.5rem;
+    float:left;
+    line-height:0.9;
+    margin:0.3rem 0.6rem 0 0;
+    color:var(--marinho);
+  }
+
+  /* ---------- FIGURAS / FOTOS ---------- */
+  figure{margin:3rem 0;cursor:zoom-in}
+  figure img{
+    width:100%;
+    border-radius:2px;
+    box-shadow:0 8px 32px rgba(10,26,46,0.18);
+    transition:transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  figure:hover img{
+    transform:translateY(-3px);
+    box-shadow:0 14px 40px rgba(10,26,46,0.25);
+  }
+  figcaption{
+    font-family:'Inter',sans-serif;
+    font-size:0.85rem;
+    color:var(--texto-secundario);
+    margin-top:0.85rem;
+    font-style:italic;
+    text-align:center;
+    line-height:1.5;
+  }
+  figcaption::before{content:"▸  ";color:var(--marinho);font-style:normal;opacity:0.7}
+
+  .figura-dupla{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1rem;
+    margin:3rem 0;
+  }
+  .figura-dupla figure{margin:0}
+
+  .figura-tripla{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:0.85rem;
+    margin:3rem 0;
+  }
+  .figura-tripla figure{margin:0;cursor:zoom-in}
+  .figura-tripla img{aspect-ratio:3/4;object-fit:cover}
+
+  .figura-fullbleed{
+    margin:5rem calc(50% - 50vw);
+    width:100vw;
+    cursor:zoom-in;
+  }
+  .figura-fullbleed img{
+    width:100%;
+    height:75vh;
+    object-fit:cover;
+    border-radius:0;
+    box-shadow:none;
+  }
+  .figura-fullbleed figcaption{
+    max-width:780px;
+    margin:1rem auto 0;
+    padding:0 1.5rem;
+  }
+
+  /* ---------- SUBSEÇÕES DO PROBLEMA ---------- */
+  .problema-bloco{
+    margin-top:5rem;
+    padding-top:4rem;
+    border-top:1px solid var(--linha);
+  }
+  .problema-bloco:first-of-type{border-top:none;padding-top:0;margin-top:0}
+  .problema-bloco h3{
+    font-family:'Playfair Display',serif;
+    font-weight:600;
+    font-size:1.85rem;
+    color:var(--marinho);
+    margin-bottom:0.5rem;
+    line-height:1.2;
+  }
+  .problema-bloco .numero{
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-weight:400;
+    color:var(--marinho);
+    opacity:0.5;
+    font-size:1rem;
+    margin-bottom:0.5rem;
+    display:block;
+  }
+
+  /* ---------- SEÇÃO DADOS ---------- */
+  .dados-secao{
+    background:var(--marinho);
+    color:var(--off-white);
+    padding:7rem 1.5rem;
+  }
+  .dados-secao .capitulo-label{color:var(--areia);opacity:1}
+  .dados-secao .capitulo-label::before,
+  .dados-secao .capitulo-label::after{background:var(--areia);opacity:0.5}
+  .dados-secao h2{color:var(--off-white)}
+  .dados-secao .lead{color:var(--areia-clara)}
+
+  .dados-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:3rem 2.5rem;
+    margin:4rem 0 3rem;
+    max-width:1000px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .dado{
+    text-align:center;
+    padding:2rem 1rem;
+    border-top:2px solid var(--areia);
+  }
+  .dado-numero{
+    font-family:'Playfair Display',serif;
+    font-weight:900;
+    font-size:clamp(3rem, 6vw, 5rem);
+    line-height:1;
+    color:var(--areia);
+    margin-bottom:1rem;
+    letter-spacing:-0.02em;
+  }
+  .dado-unidade{
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:1.4rem;
+    color:var(--areia-clara);
+    display:block;
+    margin-top:-0.5rem;
+    margin-bottom:0.8rem;
+  }
+  .dado-desc{
+    font-size:0.95rem;
+    line-height:1.5;
+    color:var(--off-white);
+    opacity:0.85;
+  }
+  .dados-fontes{
+    text-align:center;
+    font-size:0.8rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--areia);
+    opacity:0.7;
+    margin-top:2rem;
+    padding-top:2rem;
+    border-top:1px solid rgba(232,220,196,0.2);
+  }
+
+  /* ---------- ODS ---------- */
+  .ods-badges{
+    display:flex;
+    justify-content:center;
+    gap:1rem;
+    flex-wrap:wrap;
+    margin:3rem 0;
+  }
+  .ods-badge{
+    display:inline-block;
+    padding:0.6rem 1.2rem;
+    background:var(--areia);
+    color:var(--marinho);
+    font-size:0.78rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    font-weight:600;
+    border-radius:2px;
+  }
+
+  /* ---------- CITAÇÃO ---------- */
+  blockquote{
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:1.55rem;
+    line-height:1.4;
+    color:var(--marinho);
+    border-left:3px solid var(--areia);
+    padding:1rem 0 1rem 2rem;
+    margin:3rem 0;
+    max-width:30em;
+  }
+  blockquote cite{
+    display:block;
+    font-family:'Inter',sans-serif;
+    font-style:normal;
+    font-size:0.85rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--texto-secundario);
+    margin-top:1rem;
+  }
+
+  /* ---------- GALERIA LIVRE ---------- */
+  .galeria-secao{
+    background:var(--areia-clara);
+    padding:6rem 1.5rem;
+  }
+  .galeria-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
+    gap:0.65rem;
+    max-width:1300px;
+    margin:3rem auto 0;
+  }
+  .galeria-grid figure{
+    margin:0;
+    overflow:hidden;
+  }
+  .galeria-grid img{
+    aspect-ratio:1/1;
+    object-fit:cover;
+    transition:transform 0.5s ease, filter 0.5s ease;
+    filter:saturate(0.95);
+  }
+  .galeria-grid figure:hover img{
+    transform:scale(1.05);
+    filter:saturate(1.1);
+  }
+
+  /* ---------- RODAPÉ ---------- */
+  footer{
+    background:var(--marinho);
+    color:var(--off-white);
+    padding:5rem 1.5rem 2.5rem;
+  }
+  footer .container{text-align:center}
+  footer h3{
+    font-family:'Playfair Display',serif;
+    font-weight:600;
+    font-size:1.8rem;
+    margin-bottom:0.5rem;
+    color:var(--areia);
+  }
+  footer .autoria{
+    font-size:0.95rem;
+    line-height:1.7;
+    margin-bottom:2.5rem;
+    color:var(--off-white);
+  }
+  footer .autoria strong{color:var(--areia);font-weight:600}
+  .referencias{
+    text-align:left;
+    max-width:700px;
+    margin:2rem auto;
+    padding:2rem 0;
+    border-top:1px solid rgba(232,220,196,0.2);
+    border-bottom:1px solid rgba(232,220,196,0.2);
+  }
+  .referencias h4{
+    font-family:'Inter',sans-serif;
+    font-size:0.75rem;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--areia);
+    margin-bottom:1.5rem;
+    text-align:center;
+  }
+  .referencias ul{list-style:none}
+  .referencias li{
+    font-size:0.88rem;
+    line-height:1.6;
+    margin-bottom:0.85rem;
+    color:var(--off-white);
+    opacity:0.85;
+    padding-left:1.5rem;
+    text-indent:-1.5rem;
+  }
+  .creditos-finais{
+    font-size:0.75rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--areia);
+    opacity:0.6;
+    margin-top:2rem;
+  }
+
+  /* ---------- LIGHTBOX ---------- */
+  .lightbox{
+    position:fixed;
+    inset:0;
+    background:rgba(10,26,46,0.96);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:1000;
+    cursor:zoom-out;
+    padding:2rem;
+    animation:lb-in 0.25s ease;
+  }
+  .lightbox.aberto{display:flex}
+  .lightbox img{
+    max-width:95vw;
+    max-height:90vh;
+    object-fit:contain;
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+  }
+  .lightbox-fechar{
+    position:absolute;
+    top:1.5rem;
+    right:1.5rem;
+    color:var(--areia);
+    font-size:2rem;
+    cursor:pointer;
+    background:none;
+    border:none;
+    padding:0.5rem 1rem;
+    line-height:1;
+  }
+  @keyframes lb-in{from{opacity:0}to{opacity:1}}
+
+  /* ---------- RESPONSIVO ---------- */
+  @media (max-width:768px){
+    body{font-size:16px}
+    .secao{padding:4rem 1.25rem}
+    .figura-dupla,.figura-tripla{grid-template-columns:1fr;gap:1rem}
+    .dados-grid{grid-template-columns:1fr;gap:2rem}
+    .galeria-grid{grid-template-columns:repeat(2, 1fr)}
+    .figura-fullbleed img{height:55vh}
+    blockquote{font-size:1.25rem;padding-left:1.25rem}
+    .capitulo p:first-of-type::first-letter{font-size:3.5rem}
+    .hero-kicker{font-size:0.65rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <img src="fotos/foto-01.jpg" alt="Vista panorâmica da orla do balneário de Shangri-lá, em Pontal do Paraná, com indícios da degradação costeira documentada no projeto.">
+  <div class="hero-content">
+    <p class="hero-kicker">Projeto Extensionista · 2026</p>
+    <h1>Quando o paraíso pede socorro</h1>
+    <p class="hero-subtitle">Diagnóstico Socioambiental do Balneário de Shangri-lá — uma intervenção sobre resíduos sólidos, saneamento básico e degradação costeira.</p>
+    <p class="hero-meta">Pontal do Paraná · PR · Brasil</p>
+  </div>
+  <p class="hero-scroll">role para começar</p>
+</header>
+
+<main>
+
+<!-- ============ CAPÍTULO I ============ -->
+<section class="secao capitulo">
+  <div class="container">
+    <p class="capitulo-label">Capítulo I</p>
+    <h2>O Lugar</h2>
+    <p class="lead">"Shangri-lá": um nome que evoca paraíso. Mas o que se vê de perto é outra história.</p>
+
+    <p>O balneário de Shangri-lá fica no município de Pontal do Paraná, litoral paranaense, e atrai milhares de turistas a cada temporada de verão. As ruas largas, a vegetação de restinga e a faixa de areia preservam, ainda, traços do litoral antigo — paisagem que motiva o nome utópico do bairro.</p>
+
+    <p>Visitei Shangri-lá em <strong>24 de maio de 2026</strong>, acompanhada de Dayele Neumann, empreendedora local que vive e trabalha no balneário. O percurso a pé pelas ruas da orla, pelas áreas internas do bairro e pela faixa de praia revelou um cenário que contrasta com a imagem turística: lixo acumulado nas calçadas, esgoto correndo a céu aberto em ruas periféricas e indícios de poluição marinha visíveis a olho nu.</p>
+
+    <p>Este site reúne o que registrei naquela tarde — em fotos, dados e reflexões — para que o que está acontecendo em Shangri-lá não se reduza a paisagem, mas se transforme em compreensão e em ação.</p>
+  </div>
+
+  <div class="container-wide">
+    <div class="figura-tripla">
+      <figure><img src="fotos/foto-05.jpg" alt="Rua do balneário de Shangri-lá com vegetação de restinga ao fundo." loading="lazy"></figure>
+      <figure><img src="fotos/foto-03.jpg" alt="Vista da orla durante a visita de campo de 24 de maio de 2026." loading="lazy"></figure>
+      <figure><img src="fotos/foto-07.jpg" alt="Detalhe do entorno urbano do balneário." loading="lazy"></figure>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="ods-badges">
+      <span class="ods-badge">ODS 6 · Água e Saneamento</span>
+      <span class="ods-badge">ODS 14 · Vida na Água</span>
+      <span class="ods-badge">ODS 15 · Vida Terrestre</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAPÍTULO II ============ -->
+<section class="secao capitulo" style="background:var(--areia-clara)">
+  <div class="container">
+    <p class="capitulo-label">Capítulo II</p>
+    <h2>O Problema</h2>
+    <p class="lead">Quatro recortes de uma mesma realidade socioambiental.</p>
+  </div>
+
+  <div class="container">
+    <!-- Problema 1 -->
+    <article class="problema-bloco">
+      <span class="numero">01 · comunidades tradicionais</span>
+      <h3>As comunidades pesqueiras na beira da praia</h3>
+      <p>Entre os escombros do plástico e as marcas dos efluentes, ainda há quem viva do mar. Pescadores artesanais ocupam parte da orla de Shangri-lá com seus barcos, suas redes e suas rotinas — em uma relação de subsistência que precede o próprio balneário e o turismo de veraneio.</p>
+      <p>Essa comunidade convive, em primeira pessoa, com a degradação que este diagnóstico documenta: é ela quem sente, antes de qualquer estatística, a queda no número de peixes, a contaminação dos estoques pesqueiros e a redução das áreas de manejo. Reconhecer sua presença é reconhecer que o litoral não é só paisagem — é território de trabalho, de memória e de saber tradicional, que precisa ser protegido com a mesma urgência que a praia.</p>
+    </article>
+  </div>
+  <div class="container-wide">
+    <div class="figura-tripla">
+      <figure><img src="fotos/foto-02.jpg" alt="Pescadores artesanais e seus equipamentos na orla de Shangri-lá." loading="lazy"></figure>
+      <figure><img src="fotos/foto-04.jpg" alt="Embarcações de pesca tradicional na faixa de areia do balneário." loading="lazy"></figure>
+      <figure><img src="fotos/foto-06.jpg" alt="Rotina da comunidade pesqueira local registrada durante a visita." loading="lazy"></figure>
+    </div>
+    <div class="figura-dupla">
+      <figure><img src="fotos/foto-11.jpg" alt="Detalhe do trabalho artesanal de pesca na beira da praia." loading="lazy"></figure>
+      <figure><img src="fotos/foto-16.jpg" alt="Vida cotidiana dos pescadores tradicionais de Shangri-lá." loading="lazy"></figure>
+    </div>
+    <div class="figura-dupla">
+      <figure><img src="fotos/foto-19.jpg" alt="Equipamentos e redes da pesca artesanal no litoral paranaense." loading="lazy"></figure>
+      <figure><img src="fotos/foto-22.jpg" alt="Encontro entre comunidade pesqueira e ambiente costeiro em transformação." loading="lazy"></figure>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Problema 2 -->
+    <article class="problema-bloco">
+      <span class="numero">02 · poluição marinha</span>
+      <h3>O deságue de efluentes no mar</h3>
+      <p>Onde o esgoto não tratado encontra o mar, a balneabilidade desaba. Em pontos específicos da costa, é possível observar a saída de efluentes diretamente na faixa de praia — uma fronteira invisível entre o que se vê na bandeira de balneabilidade e o que escorre sob os pés de quem caminha pela areia.</p>
+      <p>Dados do Instituto Água e Ambiente do Paraná (IAT-PR) mostram que, no pico das chuvas, apenas <strong>66% das praias do estado</strong> estão próprias para banho. O percentual cai justamente quando mais turistas chegam.</p>
+    </article>
+  </div>
+  <div class="container-wide">
+    <div class="figura-tripla">
+      <figure><img src="fotos/foto-39.jpg" alt="Ponto de deságue de efluentes na faixa de areia do balneário." loading="lazy"></figure>
+      <figure><img src="fotos/foto-40.jpg" alt="Curso de água escoando para o mar em meio à orla." loading="lazy"></figure>
+      <figure><img src="fotos/foto-43.jpg" alt="Encontro entre canal urbano e mar, com alteração visível da coloração da água." loading="lazy"></figure>
+    </div>
+    <div class="figura-tripla">
+      <figure><img src="fotos/foto-44.jpg" alt="Vestígios de efluente acumulado na faixa de areia." loading="lazy"></figure>
+      <figure><img src="fotos/foto-45.jpg" alt="Vista da orla próxima ao ponto de deságue." loading="lazy"></figure>
+      <figure><img src="fotos/foto-46.jpg" alt="Detalhe do impacto do esgoto urbano sobre a água do mar." loading="lazy"></figure>
+    </div>
+    <div class="figura-dupla">
+      <figure><img src="fotos/foto-50.jpg" alt="Faixa de praia afetada por descarga de efluentes." loading="lazy"></figure>
+      <figure><img src="fotos/foto-51.jpg" alt="Registro da contaminação visível no encontro entre cidade e mar." loading="lazy"></figure>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Problema 3 -->
+    <article class="problema-bloco">
+      <span class="numero">03 · resíduos na orla</span>
+      <h3>O lixo na praia</h3>
+      <p>Ao caminhar pela faixa de areia, é impossível ignorar o que ficou para trás. Garrafas plásticas, restos de embalagens, bitucas de cigarro, sacolas — material disperso entre a vegetação e a maré, depositado pelo descuido cotidiano e ampliado em escala durante a temporada.</p>
+      <p>Boa parte desses resíduos não chega à praia por acidente: chega pelas mãos de quem visita e não tem onde — ou não escolhe onde — descartar. Quando a maré sobe, o que está na areia entra no mar. E o que entra no mar volta, mais tarde, como microplástico em peixes, aves e no organismo de quem se alimenta deles.</p>
+    </article>
+  </div>
+  <div class="container-wide">
+    <div class="figura-tripla">
+      <figure><img src="fotos/foto-33.jpg" alt="Resíduos plásticos espalhados pela faixa de areia do balneário." loading="lazy"></figure>
+      <figure><img src="fotos/foto-34.jpg" alt="Embalagens descartadas na praia, próximas à linha da maré." loading="lazy"></figure>
+      <figure><img src="fotos/foto-35.jpg" alt="Detalhe de lixo deixado na orla após o uso recreativo da praia." loading="lazy"></figure>
+    </div>
+    <div class="figura-dupla">
+      <figure><img src="fotos/foto-36.jpg" alt="Lixo acumulado entre a areia e a vegetação costeira." loading="lazy"></figure>
+      <figure><img src="fotos/foto-38.jpg" alt="Resíduos descartados ao longo da faixa de praia." loading="lazy"></figure>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Problema 4 -->
+    <article class="problema-bloco">
+      <span class="numero">04 · vegetação nativa</span>
+      <h3>A degradação da vegetação de restinga</h3>
+      <p>A restinga é a primeira barreira natural contra a erosão costeira. Em Shangri-lá, ela aparece fragmentada — atravessada por trilhas informais, suprimida em terrenos para construção, pisoteada pelo trânsito de pedestres e veículos em áreas onde deveria estar intocada.</p>
+      <p>A perda dessa vegetação não é um problema estético: é a perda de uma função ecológica. Sem restinga, a duna avança, a areia se torna mais móvel, e a linha de costa fica exposta às marés extraordinárias.</p>
+    </article>
+  </div>
+  <div class="container-wide">
+    <div class="figura-tripla">
+      <figure><img src="fotos/foto-12.jpg" alt="Vegetação de restinga fragmentada por intervenção humana." loading="lazy"></figure>
+      <figure><img src="fotos/foto-20.jpg" alt="Trilha informal aberta sobre a restinga do balneário." loading="lazy"></figure>
+      <figure><img src="fotos/foto-29.jpg" alt="Detalhe da cobertura vegetal nativa em estado de degradação." loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAPÍTULO III — DADOS ============ -->
+<section class="secao dados-secao">
+  <div class="container">
+    <p class="capitulo-label">Capítulo III</p>
+    <h2>As Evidências</h2>
+    <p class="lead">O que se vê em campo é confirmado pelos dados oficiais.</p>
+  </div>
+
+  <div class="dados-grid">
+    <div class="dado">
+      <p class="dado-numero">675</p>
+      <span class="dado-unidade">mil m³</span>
+      <p class="dado-desc">de esgoto sem tratamento despejados anualmente no litoral paranaense.</p>
+    </div>
+    <div class="dado">
+      <p class="dado-numero">66<small style="font-size:0.5em">%</small></p>
+      <span class="dado-unidade">balneabilidade</span>
+      <p class="dado-desc">é a média de praias próprias para banho no pico das chuvas.</p>
+    </div>
+    <div class="dado">
+      <p class="dado-numero">40<small style="font-size:0.55em">→</small>125</p>
+      <span class="dado-unidade">toneladas/dia</span>
+      <p class="dado-desc">é o salto na geração de lixo entre baixa e alta temporada em Pontal do Paraná.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <p class="dados-fontes">Fontes · IAT-PR · IBGE · Sanepar · Instituto Água e Saneamento</p>
+  </div>
+</section>
+
+<!-- Imagem de transição -->
+<figure class="figura-fullbleed">
+  <img src="fotos/foto-37.jpg" alt="Panorama da orla de Shangri-lá registrado durante a visita de campo." loading="lazy">
+  <figcaption>A paisagem que se quer preservar e a que se documenta — coexistindo no mesmo balneário.</figcaption>
+</figure>
+
+<!-- ============ CAPÍTULO IV ============ -->
+<section class="secao capitulo">
+  <div class="container">
+    <p class="capitulo-label">Capítulo IV</p>
+    <h2>A Intervenção</h2>
+    <p class="lead">Antes da denúncia, a educação. Antes da política pública, a consciência.</p>
+
+    <p>A resposta proposta por este projeto extensionista não é a de uma reforma estrutural — que cabe a poder público e a empresas concessionárias — mas a de uma <strong>intervenção pedagógica de proximidade</strong>: produzir e distribuir uma cartilha digital de educação ambiental voltada para moradores, comerciantes e veranistas de Shangri-lá.</p>
+
+    <p>A cartilha aborda, em linguagem direta e ilustrada, três eixos: <em>(i)</em> o descarte correto de resíduos sólidos e os impactos do plástico no mar; <em>(ii)</em> o papel da restinga na proteção da costa; <em>(iii)</em> o que cada pessoa pode fazer — desde recolher o próprio lixo até cobrar do município o saneamento adequado.</p>
+
+    <blockquote>
+      "O ecodesenvolvimento não se decreta. Constrói-se localmente, pelo encontro entre o que a comunidade sabe sobre o seu lugar e o que a ciência sabe sobre o planeta."
+      <cite>— inspirado em Ignacy Sachs (1986)</cite>
+    </blockquote>
+
+    <p>A distribuição se dá por <strong>redes sociais e grupos de WhatsApp</strong> — canais onde a comunidade já está e onde uma mensagem circula sem precisar de impressão, custo logístico ou autorização institucional. O contato com Dayele Neumann ampliou a rede de difusão local, alcançando moradores fixos e comerciantes do balneário.</p>
+  </div>
+
+  <div class="container-wide">
+    <div class="figura-dupla">
+      <figure><img src="fotos/foto-21.jpg" alt="Registro do trabalho de campo durante a visita." loading="lazy"></figure>
+      <figure><img src="fotos/foto-30.jpg" alt="Interação com moradora local no balneário." loading="lazy"></figure>
+    </div>
+    <div class="figura-tripla">
+      <figure><img src="fotos/foto-23.jpg" alt="Documentação da realidade socioambiental local." loading="lazy"></figure>
+      <figure><img src="fotos/foto-24.jpg" alt="Registro de aspecto do balneário durante a visita." loading="lazy"></figure>
+      <figure><img src="fotos/foto-25.jpg" alt="Detalhe do trabalho de campo." loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Imagem de transição -->
+<figure class="figura-fullbleed">
+  <img src="fotos/foto-26.jpg" alt="Vista ampla do balneário de Shangri-lá durante a visita de campo." loading="lazy">
+  <figcaption>Cada fotografia deste site é também um documento — registro de um momento que pede testemunho.</figcaption>
+</figure>
+
+<!-- ============ CAPÍTULO V ============ -->
+<section class="secao capitulo" style="background:var(--areia-clara)">
+  <div class="container">
+    <p class="capitulo-label">Capítulo V</p>
+    <h2>Considerações Finais</h2>
+    <p class="lead">O paraíso não é um lugar. É um modo de cuidar dele.</p>
+
+    <p>O que se observou em Shangri-lá não é exceção: é amostra. As cinco frentes de degradação documentadas neste diagnóstico — resíduos sólidos, esgoto a céu aberto, deságue no mar, mortandade de fauna e perda de restinga — se reproduzem, com variações, ao longo de boa parte do litoral brasileiro.</p>
+
+    <p>Reconhecer essa realidade não significa desistir dela. Significa entender que o cuidado ambiental nasce do encontro entre <strong>políticas públicas estruturantes</strong> (saneamento, fiscalização, gestão de resíduos) e <strong>educação ambiental cotidiana</strong> — esta última, ao alcance de qualquer pessoa, qualquer escola, qualquer projeto extensionista.</p>
+
+    <p>Como aluna do curso de Recursos Humanos, levo deste trabalho uma certeza que extrapola a temática ambiental: <em>o desenvolvimento de pessoas e o desenvolvimento de territórios são a mesma frente de trabalho</em>. Onde há comunidade informada e engajada, há condição para mudança. Onde não há, há paisagem em deterioração.</p>
+
+    <p>Que este pequeno diagnóstico — feito em uma tarde de visita, com 60 fotografias e dados públicos — sirva como convite. Para olhar de novo. Para perguntar de novo. Para agir.</p>
+  </div>
+
+  <div class="container-wide">
+    <div class="figura-dupla">
+      <figure><img src="fotos/foto-27.jpg" alt="Registro final do balneário durante a visita de campo." loading="lazy"></figure>
+      <figure><img src="fotos/foto-28.jpg" alt="Imagem de encerramento da documentação visual do projeto." loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERIA LIVRE ============ -->
+<section class="secao galeria-secao">
+  <div class="container">
+    <p class="capitulo-label">Arquivo Visual</p>
+    <h2>Galeria Completa</h2>
+    <p class="lead" style="font-size:1.2rem">As demais fotografias da visita de campo, em ordem de captura.</p>
+  </div>
+  <div class="galeria-grid">
+    <figure><img src="fotos/foto-08.jpg" alt="Registro fotográfico da visita de campo nº 08." loading="lazy"></figure>
+    <figure><img src="fotos/foto-09.jpg" alt="Registro fotográfico da visita de campo nº 09." loading="lazy"></figure>
+    <figure><img src="fotos/foto-10.jpg" alt="Registro fotográfico da visita de campo nº 10." loading="lazy"></figure>
+    <figure><img src="fotos/foto-13.jpg" alt="Registro fotográfico da visita de campo nº 13." loading="lazy"></figure>
+    <figure><img src="fotos/foto-14.jpg" alt="Registro fotográfico da visita de campo nº 14." loading="lazy"></figure>
+    <figure><img src="fotos/foto-15.jpg" alt="Registro fotográfico da visita de campo nº 15." loading="lazy"></figure>
+    <figure><img src="fotos/foto-17.jpg" alt="Registro fotográfico da visita de campo nº 17." loading="lazy"></figure>
+    <figure><img src="fotos/foto-18.jpg" alt="Registro fotográfico da visita de campo nº 18." loading="lazy"></figure>
+    <figure><img src="fotos/foto-31.jpg" alt="Registro fotográfico da visita de campo nº 31." loading="lazy"></figure>
+    <figure><img src="fotos/foto-32.jpg" alt="Registro fotográfico da visita de campo nº 32." loading="lazy"></figure>
+    <figure><img src="fotos/foto-41.jpg" alt="Registro fotográfico da visita de campo nº 41." loading="lazy"></figure>
+    <figure><img src="fotos/foto-42.jpg" alt="Registro fotográfico da visita de campo nº 42." loading="lazy"></figure>
+    <figure><img src="fotos/foto-47.jpg" alt="Registro fotográfico da visita de campo nº 47." loading="lazy"></figure>
+    <figure><img src="fotos/foto-48.jpg" alt="Registro fotográfico da visita de campo nº 48." loading="lazy"></figure>
+    <figure><img src="fotos/foto-49.jpg" alt="Registro fotográfico da visita de campo nº 49." loading="lazy"></figure>
+    <figure><img src="fotos/foto-52.jpg" alt="Registro fotográfico da visita de campo nº 52." loading="lazy"></figure>
+    <figure><img src="fotos/foto-53.jpg" alt="Registro fotográfico da visita de campo nº 53." loading="lazy"></figure>
+    <figure><img src="fotos/foto-54.jpg" alt="Registro fotográfico da visita de campo nº 54." loading="lazy"></figure>
+    <figure><img src="fotos/foto-55.jpg" alt="Registro fotográfico da visita de campo nº 55." loading="lazy"></figure>
+    <figure><img src="fotos/foto-56.jpg" alt="Registro fotográfico da visita de campo nº 56." loading="lazy"></figure>
+    <figure><img src="fotos/foto-57.jpg" alt="Registro fotográfico da visita de campo nº 57." loading="lazy"></figure>
+    <figure><img src="fotos/foto-58.jpg" alt="Registro fotográfico da visita de campo nº 58." loading="lazy"></figure>
+    <figure><img src="fotos/foto-59.jpg" alt="Registro fotográfico da visita de campo nº 59." loading="lazy"></figure>
+    <figure><img src="fotos/foto-60.jpg" alt="Registro fotográfico da visita de campo nº 60." loading="lazy"></figure>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <h3>Sobre este projeto</h3>
+    <p class="autoria">
+      <strong>Isabella Victória Martins Cabral</strong> · RGM 40264785<br>
+      Curso Superior de Tecnologia em Recursos Humanos<br>
+      Eixo Meio Ambiente e Saúde · 2026<br>
+      Visita de campo: 24 de maio de 2026 · com Dayele Neumann
+    </p>
+
+    <div class="referencias">
+      <h4>Referências</h4>
+      <ul>
+        <li>SACHS, Ignacy. <em>Ecodesenvolvimento: crescer sem destruir</em>. São Paulo: Vértice, 1986.</li>
+        <li>IAT — Instituto Água e Terra do Paraná. Boletins de balneabilidade do litoral paranaense.</li>
+        <li>IBGE — Instituto Brasileiro de Geografia e Estatística. Dados de saneamento e ocupação no litoral do Paraná.</li>
+        <li>SANEPAR — Companhia de Saneamento do Paraná. Relatórios de geração de resíduos e atendimento sanitário.</li>
+        <li>INSTITUTO ÁGUA E SANEAMENTO. Painéis de monitoramento do saneamento no Brasil.</li>
+      </ul>
+    </div>
+
+    <p class="creditos-finais">Diagnóstico Socioambiental do Balneário de Shangri-lá · Pontal do Paraná · PR</p>
+  </div>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog">
+  <button class="lightbox-fechar" aria-label="Fechar imagem">×</button>
+  <img id="lightbox-img" alt="">
+</div>
+
+<script>
+  (function(){
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const btnFechar = lb.querySelector('.lightbox-fechar');
+
+    document.querySelectorAll('figure img').forEach(img => {
+      img.addEventListener('click', e => {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lb.classList.add('aberto');
+        lb.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function fechar(){
+      lb.classList.remove('aberto');
+      lb.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      lbImg.src = '';
+    }
+
+    lb.addEventListener('click', e => { if (e.target === lb || e.target === btnFechar) fechar(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('aberto')) fechar(); });
+  })();
+</script>
+
+</body>
+</html>
